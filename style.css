@@ -1,0 +1,103 @@
+:root { --navy:#0a1738; --deep:#060f28; --gold:#f0a92e; --ink:#121a33; --paper:#f6f3ec; --soft:#c3cce4; --side: max(20px, calc((100vw - 1180px) / 2)); }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+body { background: var(--deep); color: #fff; font: 18px/1.45 "Sofia Sans", system-ui, "Segoe UI", Roboto, sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, .price { font-family: "Sofia Sans Extra Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 800; line-height: .98; text-wrap: balance; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 24px; border: 2px solid transparent; border-radius: 12px; font-size: 19px; font-weight: 800; line-height: 1.15; text-align: center; text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.g { background: var(--gold); color: #1b1300; } .g:hover { background: #ffc155; }
+.n { background: var(--navy); color: #fff; } .n:hover { background: #1a2c5e; }
+.o { border-color: currentColor; font-weight: 600; } .o:hover { background: #ffffff24; }
+.gold { background: var(--gold); color: #1b1300; } .navy { background: var(--navy); } .paper { background: var(--paper); color: var(--ink); }
+.gold :focus-visible, .paper :focus-visible { outline-color: var(--navy); }
+
+/* αρχική: δύο επιλογές δίπλα δίπλα */
+.home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.home header { display: flex; align-items: center; justify-content: space-between; gap: 6px 28px; padding: 16px clamp(20px, 3.5vw, 52px); }
+.home header a { color: var(--gold); font-weight: 800; font-size: 21px; text-decoration: none; }
+.home h1 { font-size: clamp(27px, 2.7vw, 38px); }
+.two { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.half { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: clamp(20px, 2.8vw, 48px); align-items: center; padding: 36px clamp(20px, 3.5vw, 52px); }
+.half .cover img { border-radius: 5px; box-shadow: 0 18px 40px #00000073; transition: transform .2s; }
+.half .cover:hover img { transform: translateY(-6px); }
+.half h2 { font-size: clamp(40px, 4.2vw, 64px); }
+.half p { margin: 14px 0 18px; font-size: clamp(17px, 1.4vw, 20px); }
+.price { display: block; font-size: clamp(46px, 4.6vw, 68px); line-height: .85; }
+.half .btn { margin-top: 12px; } .half .price + .btn { margin-top: 22px; }
+.home footer { padding: 12px clamp(20px, 3.5vw, 52px); }
+
+/* σελίδες λεπτομερειών */
+.tabs { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px var(--side); background: var(--deep); }
+.tabs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.tabs a:first-child { margin-right: auto; padding-left: 0; color: var(--gold); font-weight: 800; font-size: 20px; }
+.tabs a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.tabs [aria-current] { background: #fff; color: var(--ink); }
+.top { display: grid; grid-template-columns: 1fr auto; gap: 24px 60px; align-items: center; padding: 44px var(--side); }
+.top h1 { font-size: clamp(46px, 5.6vw, 76px); }
+.top p { font-size: 20px; max-width: 34em; margin-top: 12px; }
+.act { display: flex; align-items: center; gap: 24px; } .act .btn { min-width: 240px; }
+section { padding: 44px var(--side); }
+section h2 { font-size: clamp(36px, 4vw, 50px); }
+.row { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.arrows { display: flex; gap: 10px; }
+button { font: inherit; cursor: pointer; }
+.arrows button, dialog button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; font-size: 22px; line-height: 1; }
+.arrows button:hover, dialog button:hover { background: #1a2c5e; }
+.strip { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x proximity; list-style: none; margin: 24px calc(var(--side) * -1) 0; padding: 4px var(--side) 22px; scroll-padding-left: var(--side); }
+.strip li { flex: 0 0 290px; scroll-snap-align: start; }
+.strip a { display: block; text-decoration: none; }
+.strip img { border-radius: 5px; box-shadow: 0 8px 20px #121a3333; }
+.strip h3 { font-size: 27px; margin-top: 15px; }
+.strip p { font-size: 17px; line-height: 1.35; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 20px; margin-top: 26px; list-style: none; }
+.grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+.grid h3 { font-size: 27px; margin: 13px 0 4px; }
+.grid p { font-size: 17px; line-height: 1.38; color: var(--soft); }
+.faq { max-width: 820px; margin-top: 10px; }
+details { border-bottom: 1px solid #ffffff2e; }
+summary { cursor: pointer; font-size: 19px; font-weight: 600; padding: 15px 0; }
+details p { padding-bottom: 16px; color: var(--soft); }
+.next { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.next p { font-size: 18px; margin-top: 8px; max-width: 36em; }
+footer { padding: 24px var(--side) 30px; color: var(--soft); font-size: 15px; }
+
+/* μεγάλη προβολή σελίδας */
+dialog { margin: auto; border: 0; padding: 0; background: none; width: min(900px, 100vw); max-width: none; height: 100vh; height: 100dvh; max-height: none; overflow: auto; }
+dialog::backdrop { background: #040a1cf0; }
+dialog img { width: 100%; }
+dialog div { position: sticky; top: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 10px; background: #040a1cd9; }
+dialog button:last-child { margin-left: 14px; }
+
+@media (max-width: 1000px) {
+  .top { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .home header { display: block; padding-block: 10px 12px; } .home header a { font-size: 18px; } .home h1 { font-size: 28px; }
+  .two { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  .half { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 18px; padding-block: 18px; }
+  .cover { max-width: 240px; }
+  .half h2 { font-size: 36px; } .half p { font-size: 16px; line-height: 1.35; margin: 6px 0 10px; }
+  .price { font-size: 38px; }
+  .half .btn { min-height: 46px; padding: 8px 12px; font-size: 17px; margin-top: 8px; } .half .price + .btn { margin-top: 12px; }
+  .tabs { flex-wrap: wrap; gap: 2px 8px; padding-block: 4px 10px; }
+  .tabs a:first-child { width: 100%; justify-content: flex-start; margin: 0; font-size: 18px; }
+  .tabs a:not(:first-child) { flex: 1; padding-inline: 8px; background: #1a2649; } .tabs a[aria-current] { background: #fff !important; }
+  .top, section { padding-block: 30px; } .top p { font-size: 18px; }
+  .act { gap: 18px; } .act .btn { flex: 1; min-width: 0; }
+  .arrows { display: none; } .strip { gap: 14px; } .strip li { flex-basis: 64%; max-width: 290px; }
+  .grid { gap: 24px 14px; } .grid h3 { font-size: 24px; } .grid p { font-size: 16px; }
+  .next { display: block; } .next .btn { margin-top: 18px; }
+}
+/* κινητό γυρισμένο οριζόντια */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 540px) {
+  .home header { display: flex; padding-block: 6px; } .home h1 { font-size: 24px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .half { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 16px; padding-block: 12px; }
+  .half h2 { font-size: 32px; } .half p { font-size: 15px; line-height: 1.3; margin: 4px 0 8px; } .price { font-size: 32px; }
+  .half .btn, .half .price + .btn { min-height: 44px; padding: 6px 10px; font-size: 16px; margin-top: 8px; }
+  .tabs { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .half img { transition: none !important; } }
