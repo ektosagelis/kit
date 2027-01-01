@@ -4,75 +4,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit επιβίωσης 72 ωρών · Εκτός Αγέλης</title>
-<meta name="description" content="Δωρεάν οδηγός 6 σελίδων: τι χρειάζεσαι για τρεις μέρες χωρίς ρεύμα, νερό ή κινητό.">
-<meta name="theme-color" content="#0d1b3e">
+<meta name="description" content="Δωρεάν PDF 6 σελίδων: τι χρειάζεσαι για τρεις μέρες χωρίς ρεύμα, νερό ή κινητό. Και ο πλήρης οδηγός 63 σελίδων για το ελληνικό σπίτι.">
+<meta name="theme-color" content="#0a1738">
 <meta property="og:title" content="Kit επιβίωσης 72 ωρών">
 <meta property="og:description" content="Δωρεάν οδηγός 6 σελίδων από το Εκτός Αγέλης. Χωρίς email, χωρίς εγγραφή.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ektosagelis.github.io/kit/">
 <meta property="og:image" content="https://ektosagelis.github.io/kit/img/share.jpg">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" as="image" href="img/wolf.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap">
 <style>
-:root { --navy:#0d1b3e; --deep:#081230; --gold:#f0a92e; --text:#fff; --soft:#c3cce4; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--navy); color: var(--text); font: 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+:root { color-scheme: dark; --navy:#0a1738; --deep:#060f28; --gold:#f0a92e; --ink:#121a33; --paper:#f6f3ec; --soft:#c3cce4;
+  --side: max(20px, calc((100vw - 1180px) / 2)); }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: #fff; font: 18px/1.5 "Sofia Sans", system-ui, "Segoe UI", Roboto, sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, .price { font-family: "Sofia Sans Extra Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 800; line-height: .98; text-wrap: balance; }
+h2 { font-size: clamp(42px, 6vw, 68px); }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.brand { display: inline-block; padding: 20px 0 0; font-weight: 700; color: var(--gold); text-decoration: none; min-height: 44px; }
-h1 { font-size: clamp(38px, 11vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; margin: 14px 0 14px; text-wrap: balance; }
-h1 b { color: var(--gold); display: block; }
-.lead { font-size: 19px; line-height: 1.45; max-width: 32em; }
-.btn { display: block; margin: 24px 0 12px; padding: 18px 22px; border-radius: 12px; background: var(--gold); color: #1b1300; font-size: 20px; font-weight: 800; text-align: center; text-decoration: none; }
-.btn:hover { background: #ffbe4a; } .btn:active { transform: translateY(1px); }
-.meta { color: var(--soft); font-size: 15px; }
-.help { margin-top: 22px; color: var(--soft); font-size: 15px; }
-.help summary { cursor: pointer; padding: 10px 0; color: #fff; font-weight: 600; }
-.help p { padding-bottom: 6px; }
-.pages { margin-top: 30px; }
-.pages h2 { font-size: 22px; line-height: 1.2; margin-bottom: 14px; }
-.pages img { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 16px; }
-.again { padding-bottom: 12px; }
-footer { background: var(--deep); color: var(--soft); font-size: 14px; margin-top: 24px; padding: 22px 0 30px; }
-footer p { max-width: 62em; margin-bottom: 8px; }
-@media (min-width: 860px) {
-  main.wrap { display: grid; grid-template-columns: 400px 1fr; gap: 64px; align-items: start; }
-  .side { position: sticky; top: 0; padding-bottom: 24px; }
-  h1 { font-size: 54px; }
-  .pages { margin-top: 64px; }
-  .again { display: none; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+section, footer { padding: clamp(56px, 8vw, 104px) var(--side); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 14px 30px; border-radius: 12px; background: var(--gold); color: #1b1300; font-size: 20px; font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; }
+.btn:hover { background: #ffc155; } .btn:active { transform: translateY(1px); }
+.dark { background: var(--navy); color: #fff; } .dark:hover { background: #1a2c5e; }
+
+/* αρχή */
+.hero { position: relative; padding-top: 0; padding-bottom: 0; min-height: min(86vh, 780px); display: flex; flex-direction: column; overflow: hidden; }
+.hero > img { position: absolute; right: max(0px, calc((100vw - 1320px) / 2)); bottom: 0; height: 100%; width: auto; max-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 32%, #000 82%, transparent); }
+nav { position: relative; display: flex; align-items: center; gap: 8px 28px; padding: 14px 0; font-weight: 600; }
+nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+nav a:first-child { margin-right: 14px; font-size: 21px; font-weight: 800; color: var(--gold); }
+.say { position: relative; margin: auto 0; padding: 24px 0 56px; max-width: 560px; }
+h1 { font-size: clamp(62px, 8.6vw, 112px); line-height: .9; }
+.say p { font-size: 21px; line-height: 1.4; margin: 20px 0 28px; max-width: 26em; }
+.say small { display: block; margin-top: 14px; font-size: 16px; color: var(--soft); }
+
+/* δωρεάν */
+.free { background: var(--paper); color: var(--ink); }
+.free > p, .guide .lead { font-size: 20px; max-width: 36em; margin-top: 14px; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 40px; list-style: none; }
+.strip a { text-decoration: none; display: block; }
+.strip img { border-radius: 5px; box-shadow: 0 10px 24px #121a3338; transition: transform .2s; }
+.strip a:hover img { transform: translateY(-6px); }
+.strip h3 { font-size: 25px; margin: 16px 0 4px; }
+.strip p { font-size: 16px; line-height: 1.35; }
+
+/* πλήρης οδηγός */
+.guide { background: var(--gold); color: #1b1300; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px clamp(32px, 6vw, 90px); align-items: center; overflow: hidden; }
+.fan { position: relative; aspect-ratio: 1 / .98; }
+.fan img { position: absolute; width: 57%; border-radius: 5px; box-shadow: 0 18px 40px #3a230080; }
+.fan img:nth-child(1) { right: 0; top: 9%; transform: rotate(9deg); }
+.fan img:nth-child(2) { left: 24%; top: 5%; transform: rotate(3deg); }
+.fan img:nth-child(3) { left: 0; top: 4%; transform: rotate(-4deg); }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin: 28px 0 14px; }
+.price { font-size: 76px; line-height: .8; }
+.guide small { font-size: 16px; }
+
+/* θέματα */
+.themes { background: var(--deep); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 20px; margin-top: 40px; list-style: none; }
+.grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.grid h3 { font-size: 28px; margin: 14px 0 5px; }
+.grid p { font-size: 17px; line-height: 1.4; color: var(--soft); }
+
+/* δείγματα */
+.look { background: var(--paper); color: var(--ink); }
+.look .strip { grid-template-columns: repeat(4, 1fr); gap: 26px; }
+
+/* σύγκριση */
+.pick { background: linear-gradient(90deg, #060f28 20%, #060f28b0 70%, #060f2870), url(img/f_kouzina.jpg) 50% 60% / cover var(--deep); }
+table { border-collapse: collapse; width: 100%; max-width: 860px; margin-top: 30px; font-size: 18px; line-height: 1.35; }
+th, td { text-align: left; vertical-align: top; padding: 13px 18px 13px 0; border-bottom: 1px solid #ffffff38; }
+thead th { font-size: 20px; font-weight: 800; } thead th:last-child, tbody td:last-child { color: #ffc864; }
+tbody th { font-weight: 400; color: var(--soft); width: 24%; }
+.pick .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.ghost { background: #fff; } .ghost:hover { background: #dfe5f5; }
+
+/* απορίες */
+.faq { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 60px; }
+details { border-bottom: 1px solid #ffffff2e; }
+summary { cursor: pointer; font-size: 20px; font-weight: 600; padding: 17px 0; }
+details p { padding: 0 0 18px; color: var(--soft); max-width: 40em; }
+footer { background: var(--deep); color: var(--soft); font-size: 16px; padding-top: 32px; padding-bottom: 40px; }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .hero > img { position: relative; order: 1; right: auto; height: auto; width: calc(100% + 40px); margin: -6px -20px 0; aspect-ratio: 1 / .76; object-fit: cover; object-position: 50% 4%;
+    -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 62%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 62%, transparent); }
+  nav { z-index: 1; } nav a:first-child { margin-right: auto; } nav a:nth-child(n+3) { display: none; }
+  .say { order: 2; margin: -64px 0 0; padding: 0 0 48px; max-width: none; }
+  .say p { font-size: 19px; margin: 12px 0 20px; }
+  .btn { width: 100%; }
+  .strip, .look .strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 28px -20px 0; padding: 4px 20px 24px; }
+  .strip li { flex: 0 0 68%; max-width: 300px; scroll-snap-align: center; }
+  .guide, .faq { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; } .grid h3 { font-size: 25px; } .grid p { font-size: 16px; }
+  .pick { background: linear-gradient(#060f28e0, #060f28b8), url(img/f_kouzina.jpg) 62% 50% / cover var(--deep); }
+  table { font-size: 16px; } th, td { padding-right: 10px; }
 }
-@media (prefers-reduced-motion: no-preference) { .btn { transition: background .15s; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .strip img { transition: none; } }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="side">
-    <a class="brand" href="https://www.tiktok.com/@ektosagelis">Εκτός Αγέλης</a>
-    <h1>Kit επιβίωσης <b>72 ωρών</b></h1>
-    <p class="lead">Τι χρειάζεσαι για τρεις μέρες χωρίς ρεύμα, νερό ή κινητό. Με λίστα για τσεκάρισμα.</p>
-    <a class="btn" href="https://github.com/ektosagelis/kit/releases/latest/download/Kit_Epiviosis_72_Oron_Ektos_Agelis.pdf">Κατέβασε το PDF</a>
-    <p class="meta">Δωρεάν · 6 σελίδες · 1,2 MB · χωρίς email</p>
-    <details class="help">
-      <summary>Δεν κατεβαίνει;</summary>
-      <p>Αν άνοιξες τη σελίδα μέσα από το TikTok ή το Instagram, η εφαρμογή μπορεί να μπλοκάρει τη λήψη. Πάτα το μενού (⋯ ή ⋮) και διάλεξε άνοιγμα στον browser σου.</p>
-      <p>Αλλιώς, <a href="Kit_Epiviosis_72_Oron_Ektos_Agelis.pdf">άνοιξε το PDF απευθείας</a> ή διάβασε όλες τις σελίδες παρακάτω.</p>
-    </details>
+
+<header class="hero" style="padding-left:var(--side);padding-right:var(--side)">
+  <img src="img/wolf.jpg" width="1120" height="1200" alt="Ο λύκος του Εκτός Αγέλης στο στούντιο">
+  <nav>
+    <a href="https://www.tiktok.com/@ektosagelis">Εκτός Αγέλης</a>
+    <a href="#odigos">Πλήρης οδηγός</a>
+    <a href="#dorean">Δωρεάν kit</a>
+  </nav>
+  <div class="say">
+    <h1>Kit επιβίωσης 72 ωρών</h1>
+    <p>Τι χρειάζεσαι για τρεις μέρες χωρίς ρεύμα, νερό ή κινητό. Σε 6 σελίδες, με λίστα για τσεκάρισμα.</p>
+    <a class="btn" href="https://github.com/ektosagelis/kit/releases/latest/download/Kit_Epiviosis_72_Oron_Ektos_Agelis.pdf">Κατέβασε το δωρεάν PDF</a>
+    <small>Χωρίς email, χωρίς εγγραφή · 1,2 MB</small>
   </div>
-  <section class="pages">
-    <h2>Δες το εδώ</h2>
-    <img src="img/p1.jpg" width="900" height="1273" alt="Εξώφυλλο: Kit επιβίωσης 72 ωρών, με τον λύκο του Εκτός Αγέλης">
-    <img src="img/p2.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 2: Το σακίδιο. Λίστα με τα βασικά για ένα άτομο, περίπου 47 €">
-    <img src="img/p3.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 3: Κόπηκε το ρεύμα. Κλειστό ψυγείο 4 ώρες, καταψύκτης 24 έως 48 ώρες, τι πετάς και τι κρατάς">
-    <img src="img/p4.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 4: Κόπηκε το νερό. Πού έχεις ήδη νερό στο σπίτι και πόσο το βράζεις">
-    <img src="img/p5.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 5: Σεισμός. Σκύψε, καλύψου, κρατήσου, και τι κάνεις μόλις σταματήσει">
-    <img src="img/p6.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 6: Το σχέδιο του σπιτιού. Τηλέφωνα 112, 166, 199, 100, 108, γραμμές για συμπλήρωση και πηγές">
-    <div class="again"><a class="btn" href="https://github.com/ektosagelis/kit/releases/latest/download/Kit_Epiviosis_72_Oron_Ektos_Agelis.pdf">Κατέβασε το PDF</a></div>
-  </section>
+</header>
+
+<main>
+<section class="free" id="dorean">
+  <h2>Τι έχει το δωρεάν kit</h2>
+  <p>Όλες οι σελίδες είναι εδώ. Πάτα μία για να τη διαβάσεις ή κατέβασε το PDF και τύπωσέ το.</p>
+  <ul class="strip">
+    <li><a href="img/p1.jpg"><img src="img/p1.jpg" width="900" height="1273" alt="Εξώφυλλο με τον λύκο"><h3>Το εξώφυλλο</h3><p>Για να το βρίσκεις αμέσως.</p></a></li>
+    <li><a href="img/p2.jpg"><img src="img/p2.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 2, το σακίδιο"><h3>Το σακίδιο</h3><p>Τα βασικά για ένα άτομο, περίπου 47 €.</p></a></li>
+    <li><a href="img/p3.jpg"><img src="img/p3.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 3, κόπηκε το ρεύμα"><h3>Κόπηκε το ρεύμα</h3><p>Πόσο αντέχει το ψυγείο, τι πετάς και τι κρατάς.</p></a></li>
+    <li><a href="img/p4.jpg"><img src="img/p4.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 4, κόπηκε το νερό"><h3>Κόπηκε το νερό</h3><p>Πού έχεις ήδη νερό στο σπίτι.</p></a></li>
+    <li><a href="img/p5.jpg"><img src="img/p5.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 5, σεισμός"><h3>Σεισμός</h3><p>Όσο κουνάει, και μόλις σταματήσει.</p></a></li>
+    <li><a href="img/p6.jpg"><img src="img/p6.jpg" width="900" height="1273" loading="lazy" alt="Σελίδα 6, το σχέδιο του σπιτιού"><h3>Το σχέδιο του σπιτιού</h3><p>Τηλέφωνα ανάγκης και γραμμές για συμπλήρωση.</p></a></li>
+  </ul>
+</section>
+
+<section class="guide" id="odigos">
+  <div class="fan">
+    <img src="img/g30.jpg" width="640" height="906" loading="lazy" alt="Σελίδα του οδηγού με κάτοψη σπιτιού για τον σεισμό">
+    <img src="img/g11.jpg" width="640" height="906" loading="lazy" alt="Σελίδα του οδηγού με το μενού των επτά ημερών">
+    <img src="img/g1.jpg" width="640" height="906" loading="lazy" alt="Εξώφυλλο: 72 ώρες εκτός αγέλης, ο πλήρης οδηγός για το ελληνικό σπίτι">
+  </div>
+  <div>
+    <h2>Υπάρχει και ο πλήρης οδηγός</h2>
+    <p class="lead">Το δωρεάν kit σου λέει τι χρειάζεσαι. Το «72 ώρες εκτός αγέλης» σε πάει βήμα βήμα: τι αγοράζεις με τα λεφτά που έχεις, τι τρως κάθε μέρα, τι κάνεις ώρα με την ώρα. 63 σελίδες, με 12 φύλλα για εκτύπωση.</p>
+    <div class="buy"><span class="price">7,90 €</span><a class="btn dark" href="https://payhip.com/b/t4hsE">Πάρε τον οδηγό</a></div>
+    <small>PDF για κινητό, υπολογιστή και εκτύπωση. Ο ΦΠΑ είναι μέσα. Η πληρωμή γίνεται στο Payhip, με κάρτα ή PayPal.</small>
+  </div>
+</section>
+
+<section class="themes">
+  <h2>Τι θα βρεις στις 63 σελίδες</h2>
+  <ul class="grid">
+    <li><img src="img/f_lefta.jpg" width="640" height="451" loading="lazy" alt=""><h3>Τρεις λίστες αγορών</h3><p>Με 50, 150 ή 400 €, και με τη σειρά που αξίζει να τα πάρεις.</p></li>
+    <li><img src="img/f_sakidio.jpg" width="640" height="451" loading="lazy" alt=""><h3>Μενού χωρίς ψυγείο</h3><p>Επτά μέρες χωρίς μάτι. Λίστες για 1, 2 και 4 άτομα.</p></li>
+    <li><img src="img/f_vrysi.jpg" width="640" height="451" loading="lazy" alt=""><h3>Νερό</h3><p>Πόσο κρατάς, πώς το αποθηκεύεις και πώς το καθαρίζεις.</p></li>
+    <li><img src="img/f_kouzina.jpg" width="1024" height="721" loading="lazy" alt=""><h3>Μπλακάουτ</h3><p>Από τα πρώτα 15 λεπτά ως τις 72 ώρες.</p></li>
+    <li><img src="img/f_rafi.jpg" width="640" height="451" loading="lazy" alt=""><h3>Σεισμός</h3><p>Έλεγχος του σπιτιού δωμάτιο με δωμάτιο, πάνω σε κάτοψη.</p></li>
+    <li><img src="img/f_balkoni.jpg" width="640" height="451" loading="lazy" alt=""><h3>Φωτιά, πλημμύρα, καύσωνας</h3><p>Πότε μένεις και πότε φεύγεις.</p></li>
+    <li><img src="img/f_farmakeio.jpg" width="640" height="451" loading="lazy" alt=""><h3>Οι άνθρωποι του σπιτιού</h3><p>Μωρό, ηλικιωμένος, φάρμακα, σκύλος και γάτα. Και πρώτες βοήθειες.</p></li>
+    <li><img src="img/f_eggrafa.jpg" width="640" height="451" loading="lazy" alt=""><h3>12 φύλλα για εκτύπωση</h3><p>Σχέδιο οικογένειας, τηλέφωνα, κάρτες για τα παιδιά, έγγραφα.</p></li>
+  </ul>
+</section>
+
+<section class="look">
+  <h2>Ρίξε μια ματιά μέσα</h2>
+  <ul class="strip">
+    <li><a href="img/g6.jpg"><img src="img/g6.jpg" width="640" height="906" loading="lazy" alt="Η λίστα των 50 ευρώ, σελίδα του οδηγού"><h3>Η λίστα των 50 €</h3></a></li>
+    <li><a href="img/g22.jpg"><img src="img/g22.jpg" width="640" height="906" loading="lazy" alt="Τα πρώτα 15 λεπτά, σελίδα του οδηγού"><h3>Τα πρώτα 15 λεπτά</h3></a></li>
+    <li><a href="img/g51.jpg"><img src="img/g51.jpg" width="640" height="906" loading="lazy" alt="Το σχέδιο της οικογένειας, φύλλο για συμπλήρωση"><h3>Το σχέδιο της οικογένειας</h3></a></li>
+    <li><a href="img/g59.jpg"><img src="img/g59.jpg" width="640" height="906" loading="lazy" alt="Μπλακάουτ ώρα με την ώρα, φύλλο για το ψυγείο"><h3>Το φύλλο για το ψυγείο</h3></a></li>
+  </ul>
+</section>
+
+<section class="pick">
+  <h2>Ποιο από τα δύο θέλεις;</h2>
+  <table>
+    <thead><tr><td></td><th>Δωρεάν kit</th><th>Πλήρης οδηγός</th></tr></thead>
+    <tbody>
+      <tr><th>Τιμή</th><td>0 €</td><td>7,90 €</td></tr>
+      <tr><th>Σελίδες</th><td>6</td><td>63</td></tr>
+      <tr><th>Αγορές</th><td>Μία λίστα, για ένα άτομο</td><td>Τρεις λίστες, ως 4 άτομα</td></tr>
+      <tr><th>Φαγητό</th><td>Τι κρατάς και τι πετάς</td><td>Και μενού 7 ημερών</td></tr>
+      <tr><th>Μπλακάουτ</th><td>Τα βασικά</td><td>Ώρα με την ώρα, ως τις 72</td></tr>
+      <tr><th>Για εκτύπωση</th><td>Λίστα και σχέδιο σπιτιού</td><td>12 φύλλα</td></tr>
+    </tbody>
+  </table>
+  <div class="btns">
+    <a class="btn ghost" href="https://github.com/ektosagelis/kit/releases/latest/download/Kit_Epiviosis_72_Oron_Ektos_Agelis.pdf">Κατέβασε το δωρεάν</a>
+    <a class="btn" href="https://payhip.com/b/t4hsE">Πάρε τον οδηγό, 7,90 €</a>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Απορίες</h2>
+  <div>
+    <details><summary>Το δωρεάν PDF δεν κατεβαίνει</summary><p>Αν άνοιξες τη σελίδα μέσα από το TikTok ή το Instagram, η εφαρμογή μπορεί να μπλοκάρει τη λήψη. Πάτα το μενού (⋯ ή ⋮) και διάλεξε άνοιγμα στον browser σου. Αλλιώς, <a href="Kit_Epiviosis_72_Oron_Ektos_Agelis.pdf">άνοιξε το PDF απευθείας</a>.</p></details>
+    <details><summary>Ο οδηγός έρχεται τυπωμένος;</summary><p>Όχι, είναι αρχείο PDF. Το διαβάζεις στο κινητό ή στον υπολογιστή και τυπώνεις όσες σελίδες θέλεις σε απλό χαρτί Α4.</p></details>
+    <details><summary>Από πού είναι οι οδηγίες;</summary><p>Οι οδηγίες ασφάλειας βασίζονται σε επίσημες πηγές, όπως η Πολιτική Προστασία και η Ευρωπαϊκή Επιτροπή. Οι πηγές είναι γραμμένες μέσα και στα δύο PDF.</p></details>
+    <details><summary>Ποιος είναι ο λύκος;</summary><p>Ο παρουσιαστής του <a href="https://www.tiktok.com/@ektosagelis">Εκτός Αγέλης στο TikTok</a>. Ο λύκος και οι εικόνες έχουν φτιαχτεί με AI.</p></details>
+  </div>
+</section>
 </main>
-<footer><main>
-  <p>Ενημερωτικό υλικό. Δεν αντικαθιστά τις οδηγίες των αρχών. Σε κίνδυνο κάλεσε το <a href="tel:112">112</a>. Οι πηγές είναι στη σελίδα 6 του PDF.</p>
-  <p>Ο λύκος και οι εικόνες έχουν φτιαχτεί με AI.</p>
-</main></footer>
+
+<footer>
+  <p>Ενημερωτικό υλικό. Δεν αντικαθιστά τις οδηγίες των αρχών, τον γιατρό ή τον φαρμακοποιό σου. Σε κίνδυνο κάλεσε το <a href="tel:112">112</a>.</p>
+  <p>Εκτός Αγέλης</p>
+</footer>
 </body>
 </html>
